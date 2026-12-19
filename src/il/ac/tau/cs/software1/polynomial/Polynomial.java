@@ -1,5 +1,7 @@
 package il.ac.tau.cs.software1.polynomial;
 
+import java.util.Arrays;
+
 /*
  * A polynomial with real coefficients: p(x) = a0 + a1*x + a2*x^2 + ... + an*x^n
  */
@@ -22,11 +24,7 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		int n = coefficients.length;
-		this.coefficients = new double[n];
-		for (int i = 0; i < n; i++) {
-			this.coefficients[i] = coefficients[i];
-		}
+		this.coefficients = Arrays.copyOf(coefficients, coefficients.length);
 	}
 
 	/*
@@ -61,7 +59,10 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+    if (n >= coefficients.length) {
+        this.coefficients = Arrays.copyOf(this.coefficients, n + 1);
+    	}
+    	this.coefficients[n] = c;
 	}
 
 	/*
